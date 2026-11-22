@@ -1566,3 +1566,15 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 .raid-card.raid-done:hover{border-color:#e0b84e}
 .raid-card.raid-done .raid-card-title,.raid-card.raid-done .raid-card-counter{color:#fff3cf;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .raid-card.raid-done .raid-signup-row{background:rgba(20,14,4,.45)}
+
+/* ---- правки: время рейда кликабельно, перенос рейда, лидер рейда ---- */
+.weekday-time-editable{position:relative;z-index:3;cursor:pointer;display:inline-block;padding:2px 8px;margin-left:-8px;border-radius:8px;transition:background .15s,color .15s}
+.weekday-time-editable:hover,.weekday-time-editable:focus-visible{background:#ffffff14;color:#ffe08a;outline:none}
+.raid-card.raid-movable{cursor:grab}
+.raid-card.raid-movable .raid-card-signups{cursor:default}
+.raid-card.dragging{opacity:.45}
+.weekday-column.drop-target{border-color:#d4a746;box-shadow:0 0 0 2px #d4a74655 inset,0 0 18px #c9953033;background:#1d1a12}
+.crown-icon{width:13px;height:13px;color:#f0c24b;flex:0 0 auto;vertical-align:-2px;filter:drop-shadow(0 0 3px #f0c24b66)}
+.raid-leader-crown{margin-right:4px}
+.raid-chip-leader{display:inline-flex;align-items:center;gap:4px;color:#f0d38a;border-color:#6b5420;cursor:pointer;font-family:inherit}
+.raid-chip-leader:hover{background:#2a2312;border-color:#d4a746}

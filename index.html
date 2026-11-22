@@ -450,8 +450,10 @@
     <div id="raid-step-3" class="modal-step">
       <h3 class="modal-title" id="raid-mode-title">—</h3>
       <p class="raid-ilvl-hint">Требуемый ГС: <span id="raid-required-ilvl">—</span></p>
-      <div class="raid-picker-label">День недели</div>
-      <div id="raid-weekday-picker" class="weekday-picker" role="group" aria-label="День рейда"></div>
+      <div id="raid-day-block">
+        <div class="raid-picker-label">День недели</div>
+        <div id="raid-weekday-picker" class="weekday-picker" role="group" aria-label="День рейда"></div>
+      </div>
       <div id="raid-time-row" class="raid-datetime-row"><input type="time" id="raid-time-input" class="raid-time-input" value="20:00"></div>
       <div id="raid-team-row" class="raid-team-row hidden">
         <div class="raid-picker-label">КП</div>
@@ -461,6 +463,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div id="raid-adv" class="raid-adv hidden">
+        <div id="raid-adv-day-slot"></div>
         <label class="raid-picker-label" for="raid-min-cp">Требуемый БС</label>
         <input type="number" id="raid-min-cp" class="raid-time-input" min="0" step="1" placeholder="0" inputmode="numeric">
       </div>

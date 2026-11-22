@@ -50,6 +50,7 @@ const state = {
   raidTypes: [],          // справочник рейдов из БД
   teams: [],              // команды (КП), в которых состоит участник
     draggingCharacter: null,// персонаж, которого тащат
+    draggingRaid: null,     // рейд, который тащит создатель/лидер
 };
 
 // ------------------------------------------------------------
@@ -386,10 +387,11 @@ function buildCharCard(ch, isNew, syncingStats = false) {
   const card = document.createElement('div');
   card.className = 'char-card';
   card.dataset.charId = ch.id;
-card.draggable = true;  // ← НОВОЕ
+card.draggable = !state.editMode;   // при редактировании карточку не перетаскиваем (мешает правке имени)
 
   // НОВОЕ: drag
   card.addEventListener('dragstart', e => {
+    if (state.editMode) { e.preventDefault(); return; }
     state.draggingCharacter = ch;
     e.dataTransfer.setData('text/character-id', ch.id);
     e.dataTransfer.effectAllowed = 'move';
@@ -976,11 +978,48 @@ function renderSchedule() {
     const body = document.createElement('div');
     body.className = 'weekday-cards';
     col.appendChild(body);
+    // сюда можно бросить рейд (перетаскивают создатель рейда и лидер КП)
+    col.dataset.weekday = d.v;
+    col.addEventListener('dragover', e => {
+      const dr = state.draggingRaid;
+      if (!dr || Number(dr.weekday) === d.v) return;
+      e.preventDefault();
+      col.classList.add('drop-target');
+    });
+    col.addEventListener('dragleave', e => {
+      if (!col.contains(e.relatedTarget)) col.classList.remove('drop-target');
+    });
+    col.addEventListener('drop', async e => {
+      const dr = state.draggingRaid;
+      col.classList.remove('drop-target');
+      if (!dr || Number(dr.weekday) === d.v) return;
+      e.preventDefault();
+      state.draggingRaid = null;
+      const r = await updateRaid(dr.id, { weekday: d.v });
+      if (r.error) {
+        showToast(r.error.code === 'P0001' && r.error.message ? r.error.message : 'Не удалось перенести рейд', 'error');
+        return;
+      }
+      showToast('Рейд перенесён: ' + d.n, 'success');
+      await loadRaids(true);
+      renderSchedule();
+      refreshRaidBoard();
+    });
     for (const raid of d.raids) {
       const card = buildRaidCard(raid);
       const t = document.createElement('div');
       t.className = 'weekday-time';
       t.textContent = (raid.start_time || '20:00').slice(0,5) + ' МСК';
+      if (canEditRaid(raid)) {
+        t.classList.add('weekday-time-editable');
+        t.title = 'Нажмите, чтобы изменить время';
+        t.tabIndex = 0;
+        t.setAttribute('role', 'button');
+        t.addEventListener('click', e => { e.stopPropagation(); openRaidModal(raid); });
+        t.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRaidModal(raid); }
+        });
+      }
       card.insertBefore(t, card.firstChild);
       body.appendChild(card);
     }
@@ -998,12 +1037,49 @@ function formatDayLabel(date) {
 // Развёрнутые рейды (по умолчанию все свёрнуты); хранится между перерисовками
 const expandedRaids = new Set();
 
+// маленькая корона (лидер рейда)
+function crownIcon() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'crown-icon');
+  const t = document.createElementNS(NS, 'title');
+  t.textContent = 'Лидер рейда';
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z');
+  path.setAttribute('fill', 'currentColor');
+  svg.append(t, path);
+  return svg;
+}
+
 function buildRaidCard(raid) {
   const card = document.createElement('div');
   card.className = 'raid-card';
   card.dataset.raidId = raid.id;
   const expanded = expandedRaids.has(String(raid.id));
   card.classList.toggle('collapsed', !expanded);
+
+  // Перетаскивание рейда на другой день: брать можно за любое место, кроме списка игроков и кнопок
+  if (canEditRaid(raid)) {
+    card.classList.add('raid-movable');
+    card.addEventListener('mousedown', e => {
+      card.draggable = !e.target.closest('.raid-card-signups, button, input, select, a');
+    });
+    card.addEventListener('mouseup', () => { card.draggable = false; });
+    card.addEventListener('dragstart', e => {
+      if (!card.draggable || e.target !== card) return;
+      state.draggingRaid = raid;
+      e.dataTransfer.setData('text/raid-id', String(raid.id));
+      e.dataTransfer.effectAllowed = 'move';
+      card.classList.add('dragging');
+    });
+    card.addEventListener('dragend', () => {
+      state.draggingRaid = null;
+      card.draggable = false;
+      card.classList.remove('dragging');
+      document.querySelectorAll('.weekday-column.drop-target').forEach(c => c.classList.remove('drop-target'));
+    });
+  }
 
   // Стрелка сворачивания: ▼ — рейд развёрнут, ▲ — свёрнут (видны только мои персонажи)
   const toggle = document.createElement('button');
@@ -1032,22 +1108,6 @@ function buildRaidCard(raid) {
   const title = document.createElement('div');
   title.className = 'raid-card-title';
   title.textContent = rt.name;
-  if (canEditRaid(raid)) {
-    title.classList.add('raid-card-title-editable');
-    title.title = 'Нажми, чтобы изменить день и время';
-    title.tabIndex = 0;
-    title.setAttribute('role', 'button');
-    title.addEventListener('click', e => {
-      e.stopPropagation();
-      openRaidModal(raid);
-    });
-    title.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openRaidModal(raid);
-      }
-    });
-  }
   header.appendChild(title);
 
   const mode = document.createElement('span');
@@ -1113,6 +1173,16 @@ function buildRaidCard(raid) {
     chip.textContent = raid.teams.name;
     meta.appendChild(chip);
   }
+  const creatorSigned = raid.created_by && signupsNow.some(x => x.member_id === raid.created_by);
+  if (raid.created_by && raid.creator_nickname && !creatorSigned) {
+    const lead = document.createElement('button');
+    lead.type = 'button';
+    lead.className = 'raid-chip raid-chip-leader';
+    lead.title = 'Лидер рейда — открыть профиль';
+    lead.append(crownIcon(), document.createTextNode(raid.creator_nickname));
+    lead.addEventListener('click', e => { e.stopPropagation(); openMemberProfile(raid.created_by); });
+    meta.appendChild(lead);
+  }
   const minCp = Number(raid.min_combat_power || 0);
   if (minCp > 0) {
     const chip = document.createElement('span');
@@ -1127,7 +1197,10 @@ function buildRaidCard(raid) {
   const list = document.createElement('div');
   list.className = 'raid-card-signups';
 
-  for (const s of signupsNow) {
+  // Лидер рейда (создатель), если записан, идёт первым в списке
+  const orderedSignups = [...signupsNow].sort((a, b) =>
+    (b.member_id === raid.created_by) - (a.member_id === raid.created_by));
+  for (const s of orderedSignups) {
     // Свёрнутый рейд: оставляем только своих персонажей
     if (!expanded && !(state.member && s.member_id === state.member.id)) continue;
     const row = document.createElement('div');
@@ -1145,7 +1218,13 @@ function buildRaidCard(raid) {
 
     const name = document.createElement('span');
     name.className = 'raid-signup-name';
-    name.textContent = s.characters?.name || '???';
+    if (raid.created_by && s.member_id === raid.created_by) {
+      const crown = crownIcon();
+      crown.classList.add('raid-leader-crown');
+      crown.querySelector('title').textContent = 'Лидер рейда';
+      name.append(crown);
+    }
+    name.append(document.createTextNode(s.characters?.name || '???'));
     row.appendChild(name);
 
     // клик по игроку — краткий профиль (ник, Discord, персонажи, записи и пройденные рейды)
@@ -1194,6 +1273,7 @@ function buildRaidCard(raid) {
 
   // Drop-зона
   card.addEventListener('dragover', e => {
+    if (state.draggingRaid) return;     // рейд бросают на колонку дня — событие всплывёт к ней
     e.preventDefault();
     if (card.classList.contains('drag-over')) return;
     card.classList.add('drag-over');
@@ -1330,6 +1410,14 @@ function setRaidAdvanced(open) {
 }
 $('raid-adv-toggle').addEventListener('click', () => setRaidAdvanced($('raid-adv').classList.contains('hidden')));
 
+// При редактировании «день недели» прячем в доп. настройки (вместе с мин. БС), при создании он на виду
+function placeDayBlock(inAdv) {
+  const block = $('raid-day-block');
+  if (!block) return;
+  if (inAdv) $('raid-adv-day-slot').appendChild(block);
+  else $('raid-time-row').before(block);
+}
+
 function prepareRaidExtras(raid) {
   // КП выбираем только при создании и только если команд несколько
   const sel = $('raid-team-select');
@@ -1346,7 +1434,8 @@ function prepareRaidExtras(raid) {
   // Минимальный БС: по умолчанию пусто (0)
   const cp = Number(raid?.min_combat_power || 0);
   $('raid-min-cp').value = cp > 0 ? String(cp) : '';
-  setRaidAdvanced(cp > 0);
+  placeDayBlock(!!raid);
+  setRaidAdvanced(false);
 }
 
 function openRaidModal(raid = null) {
