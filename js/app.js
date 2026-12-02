@@ -270,7 +270,7 @@ function doLogout(message) {
   state.teams = [];
   state.raids = [];
   state.editMode = false;
-  expandedRaids.clear();
+  collapsedRaids.clear();
   resetDraft();
   $('login-key').value = '';
   showScreen('login');
@@ -873,7 +873,7 @@ function updateScheduleToolbar() {
   const resetBtn = $('reset-done-btn');
   resetBtn.classList.toggle('hidden', ledTeams.length === 0);
   resetBtn.disabled = !state.raids.some(r => r.status === 'done' && ledTeams.some(t => t.id === r.team_id));
-  const allOpen = vis.length > 0 && vis.every(r => expandedRaids.has(String(r.id)));
+  const allOpen = vis.length > 0 && vis.every(r => !collapsedRaids.has(String(r.id)));
   const exp = $('expand-all-btn');
   exp.textContent = allOpen ? 'Свернуть все' : 'Развернуть все';
   exp.disabled = vis.length === 0;
@@ -905,8 +905,8 @@ $('reset-done-btn').addEventListener('click', async () => {
 
 $('expand-all-btn').addEventListener('click', () => {
   const vis = visibleRaids();
-  const allOpen = vis.length > 0 && vis.every(r => expandedRaids.has(String(r.id)));
-  for (const r of vis) { if (allOpen) expandedRaids.delete(String(r.id)); else expandedRaids.add(String(r.id)); }
+  const allOpen = vis.length > 0 && vis.every(r => !collapsedRaids.has(String(r.id)));
+  for (const r of vis) { if (allOpen) collapsedRaids.add(String(r.id)); else collapsedRaids.delete(String(r.id)); }
   renderSchedule();
 });
 for (const [btn, pop] of [['filter-raids-btn', 'filter-raids-pop'], ['filter-teams-btn', 'filter-teams-pop']]) {
@@ -957,7 +957,9 @@ function renderSchedule() {
   const used = days.map(d => ({
     ...d,
     raids: vis.filter(r => Number(r.weekday) === d.v)
-      .sort((a,b) => (a.start_time || '').localeCompare(b.start_time || ''))
+      // сначала по времени, при равном времени — кто создан раньше
+      .sort((a,b) => (a.start_time || '').localeCompare(b.start_time || '')
+        || String(a.created_at || '').localeCompare(String(b.created_at || '')))
   })).filter(d => d.raids.length);
 
   root.innerHTML = '';
@@ -1035,7 +1037,8 @@ function formatDayLabel(date) {
 }
 
 // Развёрнутые рейды (по умолчанию все свёрнуты); хранится между перерисовками
-const expandedRaids = new Set();
+// По умолчанию все рейды развёрнуты; здесь только те, что пользователь свернул
+const collapsedRaids = new Set();
 
 // маленькая корона (лидер рейда)
 function crownIcon() {
@@ -1056,7 +1059,7 @@ function buildRaidCard(raid) {
   const card = document.createElement('div');
   card.className = 'raid-card';
   card.dataset.raidId = raid.id;
-  const expanded = expandedRaids.has(String(raid.id));
+  const expanded = !collapsedRaids.has(String(raid.id));
   card.classList.toggle('collapsed', !expanded);
 
   // Перетаскивание рейда на другой день: брать можно за любое место, кроме списка игроков и кнопок
@@ -1090,7 +1093,7 @@ function buildRaidCard(raid) {
   toggle.addEventListener('click', e => {
     e.stopPropagation();
     const id = String(raid.id);
-    if (expandedRaids.has(id)) expandedRaids.delete(id); else expandedRaids.add(id);
+    if (collapsedRaids.has(id)) collapsedRaids.delete(id); else collapsedRaids.add(id);
     renderSchedule();
   });
   card.appendChild(toggle);
