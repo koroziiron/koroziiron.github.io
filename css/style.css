@@ -2,36 +2,101 @@
 ДИЗАЙН-СИСТЕМА
 ============================================================ */
 :root {
-  --bg-deep:       #08080b;
-  --bg-panel:      #101015;
-  --bg-card:       #16161c;
-  --bg-card-hover: #1a1a22;
-  --bg-input:      #0d0d12;
-  --border:        #23232c;
-  --border-strong: #3a3a48;
-  --text-primary:  #e8e8ee;
-  --text-muted:    #8a8a98;
-  --text-dim:      #5a5a68;
-  --silver:        #b8bcc6;
-  --silver-hi:     #e8ecf4;
-  --gold:          #c9a03c;
-  --gold-hi:       #e0c070;
-  --red:           #e03030;
-  --red-dark:      #8b1a1a;
-  --green:         #5adf7a;
-  --green-dark:    #2a6a3a;
-  --crystal:       #a06ce0;
+  /* ---- Тёмная тема (по умолчанию): «Уютная гостиная» ---- */
+  --bg-deep:       #1a1210;
+  --bg-panel:      #241a16;
+  --bg-card:       #2c211c;
+  --bg-card-hover: #34271f;
+  --bg-input:      #1f1613;
+  --border:        #43332a;
+  --border-strong: #5a4638;
+  --text-primary:  #f3e6d6;
+  --text-muted:    #bba58f;
+  --text-dim:      #8a7563;
+  --silver:        #cbbca9;
+  --silver-hi:     #f3e6d6;
+  --gold:          #e8a84a;
+  --gold-hi:       #f6c978;
+  --gold-bright:   #f6c978;
+  --gold-lo:       #c98a34;
+  --gold-edge:     #5f4524;
+  --red:           #e0624e;
+  --red-dark:      #8f2f22;
+  --green:         #6fcf8e;
+  --green-dark:    #2d6a43;
+  --crystal:       #b48ae6;
+  --tint-gold:     #3a2a14;
+  --btn-grad:      linear-gradient(180deg, #f0b45a 0%, #c9862f 100%);
+  --btn-b:         #c9862f;
+  --btn-edge:      #a06a20;
+  --on-gold:       #2a1a08;
+  --dps-tx:        #f0a898;
+  --sup-tx:        #a6e8bb;
+  --overlay:       rgba(0, 0, 0, 0.7);
+  --glow-1:        rgba(232, 168, 74, 0.14);
+  --glow-2:        rgba(200, 112, 144, 0.10);
+  --ic-silver-a:   #f3e6d6;
+  --ic-silver-b:   #9c8b78;
+  --ic-gold-a:     #f6c978;
+  --ic-gold-b:     #b06f22;
   --radius:        10px;
   --radius-sm:     6px;
   --font-display:  'Cinzel', serif;
   --font-body:     'Inter', sans-serif;
+  color-scheme: dark;
 }
+
+/* ---- Светлая тема: тёплый пергамент ---- */
+:root[data-theme="light"] {
+  --bg-deep:       #f6ecdd;
+  --bg-panel:      #fbf4e8;
+  --bg-card:       #fffaf1;
+  --bg-card-hover: #fff3e0;
+  --bg-input:      #fffdf8;
+  --border:        #e3d2b8;
+  --border-strong: #cdb594;
+  --text-primary:  #3a2a1c;
+  --text-muted:    #7d6853;
+  --text-dim:      #a8937b;
+  --silver:        #7a6b5a;
+  --silver-hi:     #3a2a1c;
+  --gold:          #c9792b;
+  --gold-hi:       #a85f1a;
+  --gold-bright:   #a85f1a;
+  --gold-lo:       #a8651f;
+  --gold-edge:     #dcc08e;
+  --red:           #c4452f;
+  --red-dark:      #a8372a;
+  --green:         #3f8a5a;
+  --green-dark:    #2f6e46;
+  --crystal:       #7e4fc0;
+  --tint-gold:     #f6e6c8;
+  --btn-grad:      linear-gradient(180deg, #d98a38 0%, #b8681f 100%);
+  --btn-b:         #b8681f;
+  --btn-edge:      #9a5314;
+  --on-gold:       #fffaf1;
+  --dps-tx:        #a8301f;
+  --sup-tx:        #2a7a46;
+  --overlay:       rgba(58, 38, 22, 0.55);
+  --glow-1:        rgba(240, 184, 106, 0.30);
+  --glow-2:        rgba(232, 160, 176, 0.20);
+  --ic-silver-a:   #8a7a68;
+  --ic-silver-b:   #4a3b2c;
+  --ic-gold-a:     #d98a38;
+  --ic-gold-b:     #9a5314;
+  color-scheme: light;
+}
+
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   height: 100%;
-  background: var(--bg-deep);
+  background:
+    radial-gradient(900px 520px at 6% -5%, var(--glow-1), transparent 60%),
+    radial-gradient(800px 520px at 100% 0%, var(--glow-2), transparent 60%),
+    var(--bg-deep);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 14px;
@@ -102,7 +167,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .offline-icon svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 20px rgba(224, 48, 48, 0.25));
+  filter: drop-shadow(0 0 20px color-mix(in srgb, var(--red) 25%, transparent));
 }
 .offline-text {
   font-family: var(--font-display);
@@ -125,7 +190,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
   padding: 40px 20px 56px;
   overflow-y: auto;
   background:
-    radial-gradient(circle at 50% 30%, rgba(201, 160, 60, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--gold) 6%, transparent) 0%, transparent 50%),
     radial-gradient(circle at 50% 80%, rgba(120, 140, 180, 0.04) 0%, transparent 50%),
     var(--bg-deep);
 }
@@ -154,7 +219,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .login-emblem {
   width: 180px;
   height: 180px;
-  filter: drop-shadow(0 0 30px rgba(201, 160, 60, 0.15));
+  filter: drop-shadow(0 0 30px color-mix(in srgb, var(--gold) 15%, transparent));
 }
 .login-emblem svg {
   width: 100%;
@@ -181,14 +246,14 @@ SVG-ГРАДИЕНТЫ (скрытые)
 }
 .login-input:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 160, 60, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 .login-btn {
-  background: linear-gradient(180deg, #c9a03c 0%, #8a6a20 100%);
-  border: 1px solid #6a4f15;
+  background: var(--btn-grad);
+  border: 1px solid var(--btn-edge);
   border-radius: var(--radius-sm);
   padding: 14px 24px;
-  color: #0a0a0d;
+  color: var(--on-gold);
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
@@ -218,7 +283,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 }
 .shake-red {
   animation: shake 0.5s ease;
-  background: rgba(224, 48, 48, 0.15) !important;
+  background: color-mix(in srgb, var(--red) 15%, transparent) !important;
   border-color: var(--red) !important;
 }
 
@@ -367,12 +432,12 @@ SVG-ГРАДИЕНТЫ (скрытые)
   background: var(--bg-card-hover);
 }
 .cancel-btn:hover {
-  background: rgba(224, 48, 48, 0.15);
+  background: color-mix(in srgb, var(--red) 15%, transparent);
   border-color: var(--red);
   color: var(--red);
 }
 .save-btn:hover {
-  background: rgba(90, 223, 122, 0.15);
+  background: color-mix(in srgb, var(--green) 15%, transparent);
   border-color: var(--green);
   color: var(--green);
 }
@@ -466,7 +531,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 /* Состояние при наведении */
 .char-card:hover .char-icon-wrap {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px -3px rgba(201, 160, 60, 0.7);
+  box-shadow: 0 8px 20px -3px color-mix(in srgb, var(--gold) 70%, transparent);
   animation: none;
 }
 
@@ -475,7 +540,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 }
 
 .char-card:hover .char-icon {
-  filter: drop-shadow(0 0 6px rgba(201, 160, 60, 0.6));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold) 60%, transparent));
 }
 /* ============================================================ */
 
@@ -492,7 +557,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
   transition: background 0.2s;
 }
 .edit-mode .char-card .char-icon-wrap:hover::after {
-  background: rgba(224, 48, 48, 0.35);
+  background: color-mix(in srgb, var(--red) 35%, transparent);
 }
 .edit-mode .char-card .char-icon-wrap::before {
   content: '';
@@ -567,7 +632,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 }
 
 /* Цвета GS */
-.gs-grey    { color: #6a6a78; }
+.gs-grey    { color: var(--text-dim); }
 .gs-silver  { background: linear-gradient(180deg, var(--silver-hi), var(--silver)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
 .gs-gold    { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
 .gs-crystal {
@@ -575,33 +640,33 @@ SVG-ГРАДИЕНТЫ (скрытые)
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 700;
-  filter: drop-shadow(0 0 6px rgba(160, 108, 224, 0.5));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--crystal) 50%, transparent));
   animation: crystal-glow 3s ease-in-out infinite;
 }
 @keyframes crystal-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(160, 108, 224, 0.5)); }
+  0%, 100% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--crystal) 50%, transparent)); }
   50%      { filter: drop-shadow(0 0 12px rgba(224, 176, 255, 0.8)); }
 }
 
 /* Цвета BS */
 .bs-dps {
-  background: linear-gradient(180deg, #e03030, #8b1a1a);
+  background: linear-gradient(180deg, #e03030, var(--red-dark));
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 700;
-  filter: drop-shadow(0 0 4px rgba(224, 48, 48, 0.4));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--red) 40%, transparent));
 }
 .bs-support {
-  background: linear-gradient(180deg, #5adf7a, #2a6a3a);
+  background: linear-gradient(180deg, #5adf7a, var(--green-dark));
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 700;
-  filter: drop-shadow(0 0 6px rgba(90, 223, 122, 0.5));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green) 50%, transparent));
   animation: qi-glow 2.5s ease-in-out infinite;
 }
 @keyframes qi-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(90, 223, 122, 0.5)); }
-  50%      { filter: drop-shadow(0 0 12px rgba(90, 223, 122, 0.9)); }
+  0%, 100% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green) 50%, transparent)); }
+  50%      { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--green) 90%, transparent)); }
 }
 
 /* Поля ввода GS/BS */
@@ -653,7 +718,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .add-character-btn:hover {
   border-color: var(--gold);
   color: var(--gold);
-  background: rgba(201, 160, 60, 0.08);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
 }
 
 /* ============================================================
@@ -663,7 +728,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
   z-index: 1000;
   align-items: center;
@@ -707,7 +772,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .modal-close:hover {
   border-color: var(--red);
   color: var(--red);
-  background: rgba(224, 48, 48, 0.1);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
 }
 .modal-step {
   display: none;
@@ -756,10 +821,10 @@ SVG-ГРАДИЕНТЫ (скрытые)
   pointer-events: none;
 }
 .class-option.dps::before {
-  background: radial-gradient(circle at 50% 40%, rgba(224, 48, 48, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--red) 25%, transparent) 0%, transparent 70%);
 }
 .class-option.support::before {
-  background: radial-gradient(circle at 50% 40%, rgba(90, 223, 122, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--green) 25%, transparent) 0%, transparent 70%);
 }
 .class-option:hover {
   transform: translateY(-4px);
@@ -779,8 +844,8 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .class-option:hover .class-icon {
   transform: translateY(-2px);
 }
-.class-option.dps:hover .class-icon { fill: #f0a0a0; }
-.class-option.support:hover .class-icon { fill: #a0f0b0; }
+.class-option.dps:hover .class-icon { fill: var(--dps-tx); }
+.class-option.support:hover .class-icon { fill: var(--sup-tx); }
 .class-option-label {
   font-family: var(--font-display);
   font-size: 11px;
@@ -801,12 +866,12 @@ SVG-ГРАДИЕНТЫ (скрытые)
   z-index: 1;
 }
 .class-option-role.dps {
-  color: #f0a0a0;
-  border: 1px solid rgba(224, 48, 48, 0.4);
+  color: var(--dps-tx);
+  border: 1px solid color-mix(in srgb, var(--red) 40%, transparent);
 }
 .class-option-role.support {
-  color: #a0f0b0;
-  border: 1px solid rgba(90, 223, 122, 0.4);
+  color: var(--sup-tx);
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
 }
 
 /* ---------- Шаг 2: ввод имени ---------- */
@@ -833,9 +898,9 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .name-send {
   width: 52px;
   border-radius: var(--radius-sm);
-  border: 1px solid #6a4f15;
-  background: linear-gradient(180deg, #c9a03c 0%, #8a6a20 100%);
-  color: #0a0a0d;
+  border: 1px solid var(--btn-edge);
+  background: var(--btn-grad);
+  color: var(--on-gold);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -880,11 +945,11 @@ SVG-ГРАДИЕНТЫ (скрытые)
 }
 .toast.error {
   border-color: var(--red);
-  color: #f0a0a0;
+  color: var(--dps-tx);
 }
 .toast.success {
   border-color: var(--green);
-  color: #a0f0b0;
+  color: var(--sup-tx);
 }
 
 /* ============================================================
@@ -949,7 +1014,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .raid-add-btn:hover {
   border-color: var(--gold);
   color: var(--gold);
-  background: rgba(201, 160, 60, 0.08);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
 }
 
 .schedule-scroll {
@@ -1045,7 +1110,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 }
 .raid-card.drag-over {
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(201, 160, 60, 0.5);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 50%, transparent);
   background: var(--bg-card-hover);
 }
 
@@ -1076,12 +1141,12 @@ SVG-ГРАДИЕНТЫ (скрытые)
   padding: 1px 5px;
   border-radius: 3px;
 }
-.raid-mode-normal { color: #b8bcc6; border: 1px solid rgba(184, 188, 198, 0.4); }
-.raid-mode-hard   { color: var(--gold-bright); border: 1px solid rgba(201, 160, 60, 0.5); }
+.raid-mode-normal { color: var(--silver); border: 1px solid color-mix(in srgb, var(--silver) 40%, transparent); }
+.raid-mode-hard   { color: var(--gold-bright); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); }
 .raid-mode-nightmare {
   color: var(--crystal);
-  border: 1px solid rgba(160, 108, 224, 0.5);
-  background: linear-gradient(135deg, transparent 0%, rgba(160, 108, 224, 0.1) 100%);
+  border: 1px solid color-mix(in srgb, var(--crystal) 50%, transparent);
+  background: linear-gradient(135deg, transparent 0%, color-mix(in srgb, var(--crystal) 10%, transparent) 100%);
 }
 
 .raid-card-counter {
@@ -1120,7 +1185,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .raid-card-delete:hover {
   border-color: var(--red);
   color: var(--red);
-  background: rgba(224, 48, 48, 0.15);
+  background: color-mix(in srgb, var(--red) 15%, transparent);
 }
 
 .raid-card-signups {
@@ -1143,22 +1208,22 @@ SVG-ГРАДИЕНТЫ (скрытые)
   background: rgba(255, 255, 255, 0.04);
 }
 .raid-signup-row.mine:hover {
-  background: rgba(201, 160, 60, 0.1);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 /* Свои персонажи в расписании — тёмно-золотистая строка */
 .raid-signup-row.mine .raid-signup-icon {
-  fill: #a8842e;
+  fill: var(--gold-lo);
 }
 .raid-signup-row.mine .raid-signup-name {
-  color: #a8842e;
+  color: var(--gold-lo);
 }
 .raid-signup-row.mine .raid-signup-ilvl.bs-support,
 .raid-signup-row.mine .raid-signup-ilvl.bs-dps {
-  background: linear-gradient(180deg, #c9a03c, #a8842e);
+  background: var(--btn-grad);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 4px rgba(201, 160, 60, 0.4));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 40%, transparent));
 }
 
 .raid-signup-icon {
@@ -1201,7 +1266,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
   display: flex;
 }
 .raid-signup-delete:hover {
-  background: rgba(224, 48, 48, 0.2);
+  background: color-mix(in srgb, var(--red) 20%, transparent);
 }
 
 /* ---------- Драг персонажа ---------- */
@@ -1255,7 +1320,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .raid-mode-option.raid-mode-nightmare:hover {
   border-color: var(--crystal);
   color: var(--crystal);
-  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(160, 108, 224, 0.15) 100%);
+  background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--crystal) 15%, transparent) 100%);
 }
 
 .raid-ilvl-hint {
@@ -1291,11 +1356,11 @@ SVG-ГРАДИЕНТЫ (скрытые)
 
 .raid-create-btn {
   width: 100%;
-  background: linear-gradient(180deg, #c9a03c 0%, #8a6a20 100%);
-  border: 1px solid #6a4f15;
+  background: var(--btn-grad);
+  border: 1px solid var(--btn-edge);
   border-radius: var(--radius-sm);
   padding: 14px;
-  color: #0a0a0d;
+  color: var(--on-gold);
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
@@ -1320,7 +1385,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .raid-datetime-preview { border:1px solid var(--border-strong); border-radius:10px; padding:12px; margin: 2px 0 16px; text-align:center; color:var(--gold); font-weight:600; text-transform:capitalize; background:var(--bg-input); }
 @media (max-width:420px) { .raid-date-quick { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; } .raid-date-chip { min-height:52px; } .raid-time-presets { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
-.dragons-tabs{display:flex;gap:8px;padding:14px 22px 0}.dragons-tabs button{border:1px solid #4b3a20;background:#171714;color:#b9aa8c;padding:10px 22px;border-radius:12px;cursor:pointer;transition:.2s}.dragons-tabs button.active{color:#ffe08a;background:linear-gradient(135deg,#4a3514,#241e13);border-color:#d4a746;box-shadow:0 0 18px #c9953026}.raid-board-view{padding:22px;animation:boardIn .25s ease}.raid-board-view h2{color:#e6c16c}.raid-board-view p{color:#9d9585}.raid-board-scroll{overflow:auto;border:1px solid #3a3327;border-radius:16px;background:#141412}.raid-board{width:100%;border-collapse:collapse;min-width:650px}.raid-board th{background:#211d16;color:#d6b65f;padding:14px;text-align:center}.raid-board td{padding:10px;border-top:1px solid #2b2924;text-align:center}.raid-board tr{transition:opacity .2s,background .2s}.raid-board tr:hover{background:#ffffff08}.raid-board tr.all-done{opacity:.52}.board-character{text-align:left!important;font-weight:600;min-width:150px;cursor:grab}.coin-toggle{border:0;background:transparent;color:#ffd65e;font-size:23px;cursor:pointer;text-shadow:0 0 9px #f5c84b;transition:.25s}.coin-toggle.muted{color:#777;text-shadow:none;filter:grayscale(1)}.progress-toggle{width:34px;height:34px;border-radius:10px;border:1px solid #4b4538;background:#201f1a;color:#9b978c;font-size:20px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s,color .2s}.progress-toggle:hover:not(:disabled){transform:scale(1.08)}.progress-toggle.signed{color:#e2b943;background:#453817;border-color:#9d7b27}.progress-toggle.done{color:#b9f4c9;background:#17442a;border-color:#3a9b5b}.progress-toggle.blocked{color:#a65b58;background:#33201f;cursor:not-allowed}.weekday-column{background:#171714;border:1px solid #373024;border-radius:15px;padding:15px;min-width:230px;flex:0 0 auto;display:flex;flex-direction:column}.weekday-title{color:#d9b75e;margin:0 0 12px}.weekday-time{color:#c4ad78;font-size:12px;margin-bottom:8px}.schedule-timeline{display:flex;gap:12px;align-items:stretch;overflow-x:auto;padding:8px}.weekday-column .raid-card{margin-bottom:10px;width:100%;max-width:100%;box-sizing:border-box}@keyframes boardIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.dragons-tabs{display:flex;gap:8px;padding:14px 22px 0}.dragons-tabs button{border:1px solid var(--gold-edge);background:var(--bg-card);color:var(--text-muted);padding:10px 22px;border-radius:12px;cursor:pointer;transition:.2s}.dragons-tabs button.active{color:var(--gold-hi);background:linear-gradient(135deg,color-mix(in srgb, var(--gold) 24%, var(--bg-card)),var(--tint-gold));border-color:var(--gold);box-shadow:0 0 18px color-mix(in srgb, var(--gold) 15%, transparent)}.raid-board-view{padding:22px;animation:boardIn .25s ease}.raid-board-view h2{color:var(--gold-hi)}.raid-board-view p{color:var(--text-muted)}.raid-board-scroll{overflow:auto;border:1px solid var(--border);border-radius:16px;background:var(--bg-panel)}.raid-board{width:100%;border-collapse:collapse;min-width:650px}.raid-board th{background:var(--bg-card-hover);color:var(--gold-hi);padding:14px;text-align:center}.raid-board td{padding:10px;border-top:1px solid var(--border);text-align:center}.raid-board tr{transition:opacity .2s,background .2s}.raid-board tr:hover{background:color-mix(in srgb, var(--text-primary) 4%, transparent)}.raid-board tr.all-done{opacity:.52}.board-character{text-align:left!important;font-weight:600;min-width:150px;cursor:grab}.coin-toggle{border:0;background:transparent;color:var(--gold-hi);font-size:23px;cursor:pointer;text-shadow:0 0 9px var(--gold);transition:.25s}.coin-toggle.muted{color:var(--text-dim);text-shadow:none;filter:grayscale(1)}.progress-toggle{width:34px;height:34px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text-muted);font-size:20px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s,color .2s}.progress-toggle:hover:not(:disabled){transform:scale(1.08)}.progress-toggle.signed{color:var(--gold-hi);background:color-mix(in srgb, var(--gold) 20%, var(--bg-card));border-color:var(--gold)}.progress-toggle.done{color:var(--green);background:color-mix(in srgb, var(--green) 20%, var(--bg-card));border-color:var(--green)}.progress-toggle.blocked{color:var(--red);background:color-mix(in srgb, var(--red) 16%, var(--bg-card));cursor:not-allowed}.weekday-column{background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:15px;min-width:230px;flex:0 0 auto;display:flex;flex-direction:column}.weekday-title{color:var(--gold-hi);margin:0 0 12px}.weekday-time{color:var(--gold-hi);font-size:12px;margin-bottom:8px}.schedule-timeline{display:flex;gap:12px;align-items:stretch;overflow-x:auto;padding:8px}.weekday-column .raid-card{margin-bottom:10px;width:100%;max-width:100%;box-sizing:border-box}@keyframes boardIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
 /* ============================================================
    ФИНАЛЬНЫЕ ПРАВИЛА РАСПИСАНИЯ (всегда побеждают старую timeline-верстку)
@@ -1370,10 +1435,10 @@ SVG-ГРАДИЕНТЫ (скрытые)
   transform: translateY(-1px);
 }
 .weekday-choice.active {
-  color: #0a0a0d;
-  background: linear-gradient(180deg, #e1bd62, #a47b26);
+  color: var(--on-gold);
+  background: var(--btn-grad);
   border-color: var(--gold-hi);
-  box-shadow: 0 0 0 2px rgba(201,160,60,.15);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 15%, transparent);
 }
 .raid-card-title-editable {
   cursor: pointer;
@@ -1392,18 +1457,18 @@ SVG-ГРАДИЕНТЫ (скрытые)
 
 /* ===== Рейды: иконки вместо чекбоксов ===== */
 .raids-board-header{display:flex;align-items:center;gap:14px}
-.raid-clear-btn{border:1px solid #4b3a20;background:#171714;color:#c4ad78;padding:6px 14px;border-radius:10px;cursor:pointer;font-size:13px;transition:.2s}
-.raid-clear-btn:hover{color:#ffe08a;border-color:#d4a746;background:#241e13}
+.raid-clear-btn{border:1px solid var(--gold-edge);background:var(--bg-card);color:var(--gold-hi);padding:6px 14px;border-radius:10px;cursor:pointer;font-size:13px;transition:.2s}
+.raid-clear-btn:hover{color:var(--gold-hi);border-color:var(--gold);background:var(--tint-gold)}
 .raid-board .progress-toggle{width:44px;height:44px;padding:5px;border:0;background:transparent;font-size:0;border-radius:10px;transition:transform .15s,color .2s,filter .2s}
 .raid-board .progress-toggle .raid-icon{width:100%;height:100%;display:block;fill:currentColor;pointer-events:none}
-.raid-board .progress-toggle.empty{color:#f2f2f2}
-.raid-board .progress-toggle.signed{color:#f0c63c;background:transparent;border:0}
-.raid-board .progress-toggle.done{color:#46d17a;background:transparent;border:0;filter:drop-shadow(0 0 6px #46d17a55)}
-.raid-board .progress-toggle.blocked{color:#d94a46;background:transparent;opacity:.75;cursor:not-allowed}
+.raid-board .progress-toggle.empty{color:var(--text-primary)}
+.raid-board .progress-toggle.signed{color:var(--gold-hi);background:transparent;border:0}
+.raid-board .progress-toggle.done{color:var(--green);background:transparent;border:0;filter:drop-shadow(0 0 6px color-mix(in srgb, var(--green) 33%, transparent))}
+.raid-board .progress-toggle.blocked{color:var(--red);background:transparent;opacity:.75;cursor:not-allowed}
 
 /* ===== Сворачивание карточек рейдов ===== */
 .raid-card{position:relative}
-.raid-card-toggle{position:absolute;top:0;left:0;right:0;height:18px;padding:0;border:0;background:transparent;color:#e6c16c;cursor:pointer;opacity:0;display:flex;align-items:center;justify-content:center;transition:opacity .15s;z-index:2}
+.raid-card-toggle{position:absolute;top:0;left:0;right:0;height:18px;padding:0;border:0;background:transparent;color:var(--gold-hi);cursor:pointer;opacity:0;display:flex;align-items:center;justify-content:center;transition:opacity .15s;z-index:2}
 .raid-card-toggle:hover,.raid-card-toggle:focus-visible{opacity:.55}
 .raid-card-toggle svg{width:16px;height:16px;display:block;pointer-events:none}
 
@@ -1414,8 +1479,8 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .char-raids:empty{display:none}
 .char-raid{display:block;width:22px;height:22px}
 .char-raid-icon{width:100%;height:100%;display:block;fill:currentColor}
-.char-raid.signed{color:#f0c63c}
-.char-raid.done{color:#46d17a;filter:drop-shadow(0 0 4px #46d17a55)}
+.char-raid.signed{color:var(--gold-hi)}
+.char-raid.done{color:var(--green);filter:drop-shadow(0 0 4px color-mix(in srgb, var(--green) 33%, transparent))}
 
 /* ===== Вкладка «Рейды»: воздух под вкладками и вокруг кнопки «Очистить» ===== */
 .dragons-tabs{padding-bottom:12px}
@@ -1426,7 +1491,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 
 /* ===== Перетаскивание строк: место освобождается, строка — «призрак» на новом месте ===== */
 .raid-board tbody tr{will-change:transform}
-.raid-board tr.dragging{opacity:.6;background:#d4a74618;outline:1px dashed #d4a74688;outline-offset:-2px}
+.raid-board tr.dragging{opacity:.6;background:color-mix(in srgb, var(--gold) 10%, transparent);outline:1px dashed color-mix(in srgb, var(--gold) 53%, transparent);outline-offset:-2px}
 .raid-board tr.dragging td{background:transparent}
 
 /* ===== Расписание: панель инструментов и фильтры ===== */
@@ -1445,8 +1510,8 @@ SVG-ГРАДИЕНТЫ (скрытые)
 /* ===== Карточка рейда: КП и требуемый БС ===== */
 .raid-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 8px}
 .raid-chip{font-size:11px;letter-spacing:.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--border-strong);color:var(--text-muted);background:var(--bg-input)}
-.raid-chip-bs{color:#e07a7a;border-color:#6a2a2a}
-.raid-chip-team{color:var(--gold-hi);border-color:#5a4a1a}
+.raid-chip-bs{color:var(--red);border-color:color-mix(in srgb, var(--red) 40%, transparent)}
+.raid-chip-team{color:var(--gold-hi);border-color:var(--gold-edge)}
 
 /* ===== Модалка рейда: КП, доп. параметры ===== */
 .raid-team-row{margin:14px 0 4px}
@@ -1470,7 +1535,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .profile-input:focus{border-color:var(--gold)}
 .field-row{display:flex;gap:8px;align-items:stretch}
 .check-btn{flex:none;min-width:44px;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--green);border-radius:var(--radius-sm);font-size:18px;cursor:pointer;transition:.2s}
-.check-btn:hover:not(:disabled){border-color:var(--green);background:#1a2a1f}
+.check-btn:hover:not(:disabled){border-color:var(--green);background:color-mix(in srgb, var(--green) 14%, var(--bg-card))}
 .check-btn:disabled{opacity:.35;cursor:not-allowed}
 .discord-field{flex:1;display:flex;align-items:center;background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--radius-sm);transition:border-color .2s;min-width:0}
 .discord-field:focus-within{border-color:var(--gold)}
@@ -1478,7 +1543,7 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .discord-input{border:0;background:transparent;padding-left:2px}
 .field-hint{margin:0;font-size:12px;color:var(--text-dim);line-height:1.4}
 .field-hint.ok{color:var(--green)}
-.profile-btn{margin-top:6px;background:linear-gradient(180deg,#c9a03c 0%,#8a6a20 100%);border:1px solid #6a4f15;border-radius:var(--radius-sm);padding:12px;color:#0a0a0d;font-family:var(--font-display);font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:filter .2s}
+.profile-btn{margin-top:6px;background:var(--btn-grad);border:1px solid var(--btn-edge);border-radius:var(--radius-sm);padding:12px;color:var(--on-gold);font-family:var(--font-display);font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:filter .2s}
 .profile-btn:hover{filter:brightness(1.15)}
 
 /* Команды */
@@ -1487,12 +1552,12 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .team-row-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font-body);font-size:15px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
 .team-row-main:hover{border-color:var(--gold);background:var(--bg-card-hover)}
 .team-row-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.team-badge{flex:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-hi);border:1px solid #5a4a1a;background:#2a2412;padding:2px 8px;border-radius:20px}
-.team-leave-btn{flex:none;width:52px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:#c46a6a;font-size:20px;cursor:pointer;transition:.2s}
-.team-leave-btn:hover{border-color:var(--red);background:#2a1515;color:var(--red)}
+.team-badge{flex:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-hi);border:1px solid var(--gold-edge);background:var(--tint-gold);padding:2px 8px;border-radius:20px}
+.team-leave-btn{flex:none;width:52px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--red);font-size:20px;cursor:pointer;transition:.2s}
+.team-leave-btn:hover{border-color:var(--red);background:color-mix(in srgb, var(--red) 14%, var(--bg-card));color:var(--red)}
 .team-leave-btn.small{width:34px;font-size:15px}
 .team-add-tile{display:flex;align-items:center;justify-content:center;height:56px;background:transparent;border:2px dashed var(--border-strong);border-radius:var(--radius-sm);color:var(--text-muted);cursor:pointer;transition:.2s}
-.team-add-tile:hover{border-color:var(--gold);color:var(--gold-hi);background:#17150d}
+.team-add-tile:hover{border-color:var(--gold);color:var(--gold-hi);background:var(--tint-gold)}
 .team-add-tile svg{width:24px;height:24px}
 
 /* Диалоги */
@@ -1507,8 +1572,8 @@ SVG-ГРАДИЕНТЫ (скрытые)
 .dlg-btn:disabled{opacity:.5;cursor:wait}
 .dlg-btn.ghost{background:transparent;color:var(--text-muted)}
 .dlg-btn.ghost:hover{border-color:var(--text-muted);color:var(--text-primary)}
-.dlg-btn.primary{background:linear-gradient(180deg,#c9a03c,#8a6a20);border-color:#6a4f15;color:#0a0a0d;font-weight:600}
-.dlg-btn.danger{background:#7a1f1f;border-color:#a33;color:#fff}
+.dlg-btn.primary{background:var(--btn-grad);border-color:var(--btn-edge);color:var(--on-gold);font-weight:600}
+.dlg-btn.danger{background:var(--red-dark);border-color:var(--red);color:#fff}
 .dlg-btn:hover:not(:disabled){filter:brightness(1.15)}
 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px}
 .choice-btn{padding:26px 12px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:var(--radius);color:var(--text-primary);font-family:var(--font-display);font-size:14px;letter-spacing:1px;cursor:pointer;transition:.2s}
@@ -1549,7 +1614,7 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 .mp-head .profile-label{margin:0}
 .mp-discord{font-weight:600}
 .mp-discord.empty{opacity:.55;font-weight:400}
-.mp-discord.verified::after{content:' ✓';color:#46d17a}
+.mp-discord.verified::after{content:' ✓';color:var(--green)}
 .mp-chars{display:flex;flex-direction:column;gap:8px;max-height:min(60vh,520px);overflow-y:auto}
 .mp-chars .char-card{cursor:default}
 
@@ -1557,24 +1622,33 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 .raid-mode-toggle{cursor:pointer;transition:filter .15s,box-shadow .15s}
 .raid-mode-toggle:hover,.raid-mode-toggle:focus-visible{filter:brightness(1.35);box-shadow:0 0 0 1px currentColor;outline:none}
 .raid-card.raid-done{
-  border-color:#b8923a;
+  border-color:var(--gold);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .02 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(135deg,#6e5420 0%,#9c7a2e 28%,#7d6122 52%,#a8862f 76%,#5f481a 100%);
-  box-shadow:inset 0 1px 0 rgba(255,226,140,.35),inset 0 0 22px rgba(0,0,0,.35),0 0 10px rgba(201,160,60,.25);
+  box-shadow:inset 0 1px 0 rgba(255,226,140,.35),inset 0 0 22px rgba(0,0,0,.35),0 0 10px color-mix(in srgb, var(--gold) 25%, transparent);
 }
-.raid-card.raid-done:hover{border-color:#e0b84e}
+.raid-card.raid-done:hover{border-color:var(--gold-hi)}
 .raid-card.raid-done .raid-card-title,.raid-card.raid-done .raid-card-counter{color:#fff3cf;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .raid-card.raid-done .raid-signup-row{background:rgba(20,14,4,.45)}
 
 /* ---- правки: время рейда кликабельно, перенос рейда, лидер рейда ---- */
 .weekday-time-editable{position:relative;z-index:3;cursor:pointer;display:inline-block;padding:2px 8px;margin-left:-8px;border-radius:8px;transition:background .15s,color .15s}
-.weekday-time-editable:hover,.weekday-time-editable:focus-visible{background:#ffffff14;color:#ffe08a;outline:none}
+.weekday-time-editable:hover,.weekday-time-editable:focus-visible{background:color-mix(in srgb, var(--text-primary) 8%, transparent);color:var(--gold-hi);outline:none}
 .raid-card.raid-movable{cursor:grab}
 .raid-card.raid-movable .raid-card-signups{cursor:default}
 .raid-card.dragging{opacity:.45}
-.weekday-column.drop-target{border-color:#d4a746;box-shadow:0 0 0 2px #d4a74655 inset,0 0 18px #c9953033;background:#1d1a12}
-.crown-icon{width:13px;height:13px;color:#f0c24b;flex:0 0 auto;vertical-align:-2px;filter:drop-shadow(0 0 3px #f0c24b66)}
+.weekday-column.drop-target{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb, var(--gold) 33%, transparent) inset,0 0 18px color-mix(in srgb, var(--gold) 20%, transparent);background:var(--tint-gold)}
+.crown-icon{width:13px;height:13px;color:var(--gold);flex:0 0 auto;vertical-align:-2px;filter:drop-shadow(0 0 3px color-mix(in srgb, var(--gold) 40%, transparent))}
 .raid-leader-crown{margin-right:4px}
-.raid-chip-leader{display:inline-flex;align-items:center;gap:4px;color:#f0d38a;border-color:#6b5420;cursor:pointer;font-family:inherit}
-.raid-chip-leader:hover{background:#2a2312;border-color:#d4a746}
+.raid-chip-leader{display:inline-flex;align-items:center;gap:4px;color:var(--gold-hi);border-color:var(--gold-edge);cursor:pointer;font-family:inherit}
+.raid-chip-leader:hover{background:var(--tint-gold);border-color:var(--gold)}
+
+/* ---- Переключатель темы ---- */
+.header-right{display:flex;align-items:center;gap:10px}
+.theme-btn{width:36px;height:36px;display:grid;place-items:center;background:transparent;border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--text-muted);cursor:pointer;transition:all .2s}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .i-sun{display:none}
+:root[data-theme="light"] .theme-btn .i-sun{display:block}
+:root[data-theme="light"] .theme-btn .i-moon{display:none}
