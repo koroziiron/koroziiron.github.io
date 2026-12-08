@@ -304,7 +304,7 @@ function charRow(ch) {
   use.setAttribute('href', '#' + iconId);
   svg.appendChild(use);
   row.appendChild(svg);
-  { const n = el('span', 'tm-char-name'); n.appendChild(ctx.nickEl(ch.name, ch.item_level)); row.appendChild(n); }
+  row.appendChild(el('span', 'tm-char-name', ch.name));
   const gs = el('span', 'tm-char-gs ' + ctx.getGsClass(ch.item_level), ch.item_level ? String(ch.item_level) : '');
   const bs = el('span', 'tm-char-bs ' + (ch.classes?.role === 'SUPPORT' ? 'bs-support' : 'bs-dps'), ch.combat_power ? String(ch.combat_power) : '');
   row.append(gs, bs);
@@ -508,7 +508,7 @@ function viewCharCard(ch, signedBy, done) {
   iconWrap.appendChild(svg);
 
   const info = el('div', 'char-info');
-  { const n = el('div', 'char-name'); n.appendChild(ctx.nickEl(ch.name, ch.item_level)); info.appendChild(n); }
+  info.appendChild(el('div', 'char-name', ch.name));
   const stats = el('div', 'char-stats');
   const hasGs = ch.item_level !== null && ch.item_level !== undefined;
   const hasBs = ch.combat_power !== null && ch.combat_power !== undefined;

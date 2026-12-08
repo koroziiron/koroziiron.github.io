@@ -1,7 +1,6 @@
 // ============================================================
 // ОСНОВНАЯ ЛОГИКА UI
 // ============================================================
-import { nickEl } from './nick.js';
 import {
   login,
   getCharacters,
@@ -468,7 +467,7 @@ card.draggable = !state.editMode;   // при редактировании ка�
   } else {
     nameEl = document.createElement('div');
     nameEl.className = 'char-name';
-    nameEl.appendChild(nickEl(ch.name, ch.item_level));
+    nameEl.textContent = ch.name;
   }
 
   const stats = document.createElement('div');
@@ -1228,7 +1227,7 @@ function buildRaidCard(raid) {
       crown.querySelector('title').textContent = 'Лидер рейда';
       name.append(crown);
     }
-    name.append(nickEl(s.characters?.name || '???', s.characters?.item_level));
+    name.append(document.createTextNode(s.characters?.name || '???'));
     row.appendChild(name);
 
     // клик по игроку — краткий профиль (ник, Discord, персонажи, записи и пройденные рейды)
@@ -1652,7 +1651,7 @@ function syncRaidBoardWithCharacters() {
       const tr = body.querySelector('tr[data-id="' + ch.id + '"]');
       if (!tr) continue;
       const nameEl = tr.querySelector('.board-character');
-      if (nameEl && (nameEl.textContent !== ch.name || nameEl.firstChild?.className !== nickEl(ch.name, ch.item_level).className)) nameEl.replaceChildren(nickEl(ch.name, ch.item_level));
+      if (nameEl && nameEl.textContent !== ch.name) nameEl.textContent = ch.name;
       const cells = [...tr.querySelectorAll('td.progress-cell')];
       boardRaids().forEach((g, i) => {
         const btn = cells[i]?.querySelector('.progress-toggle');
@@ -1784,7 +1783,7 @@ async function loadRaidBoard() {
 
     const name = document.createElement('td');
     name.className = 'board-character';
-    name.appendChild(nickEl(ch.name, ch.item_level));
+    name.textContent = ch.name;
     tr.appendChild(name);
 
     const coinCell = document.createElement('td');
@@ -1936,7 +1935,7 @@ $('raid-clear-btn')?.addEventListener('click', async () => {
 // СТАРТ
 // ------------------------------------------------------------
 initProfile({
-  state, $, showToast, getIconViewBox, getGsClass, nickEl, saveMember, boardRaids, makeRaidIcon,
+  state, $, showToast, getIconViewBox, getGsClass, saveMember, boardRaids, makeRaidIcon,
   logout: doLogout,
   onMemberUpdated: () => { $('header-nickname').textContent = state.member.nickname; },
   onTeamsChanged,
