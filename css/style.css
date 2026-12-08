@@ -1652,3 +1652,44 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 .theme-btn .i-sun{display:none}
 :root[data-theme="light"] .theme-btn .i-sun{display:block}
 :root[data-theme="light"] .theme-btn .i-moon{display:none}
+
+/* ---- Ники персонажей по ГС: <1730 серый · 1730 белый · 1750 золото · 1770 фиолет · 1780 «шторм» ---- */
+.nick { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; overflow: hidden; text-overflow: ellipsis; }
+.nick-grey   { color: var(--text-dim); }
+.nick-white  { color: var(--text-primary); }
+.nick-gold   { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+.nick-violet { color: var(--crystal); font-weight: 600; }
+.nick-storm {
+  font-weight: 700;
+  background: linear-gradient(100deg, #7a4ab0 0%, #c9a4ff 25%, #f1e2ff 40%, #a06ce0 55%, #7a4ab0 75%, #d4b4ff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: nick-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crystal) 55%, transparent));
+  overflow: visible;
+}
+:root[data-theme="light"] .nick-storm {
+  background-image: linear-gradient(100deg, #4a2f8a 0%, #8a5cd0 25%, #b48cf0 40%, #6a4fb0 55%, #4a2f8a 75%, #9a70e0 100%);
+}
+@keyframes nick-shimmer { to { background-position: -250% 0; } }
+
+/* трещинки-молнии поверх ника */
+.nick-cracks { position: absolute; inset: -2px 0; width: 100%; height: calc(100% + 4px); pointer-events: none; overflow: visible; }
+.nick-cracks path {
+  fill: none; stroke: #fff; stroke-width: 1.3px; vector-effect: non-scaling-stroke;
+  stroke-linejoin: bevel; stroke-linecap: round;
+  filter: drop-shadow(0 0 2px #d6b8ff);
+  opacity: .1; animation: crack-pulse 2.4s ease-in-out infinite;
+}
+:root[data-theme="light"] .nick-cracks path { stroke: #5a36a8; filter: drop-shadow(0 0 2px #b48cf0); }
+@keyframes crack-pulse {
+  0%, 55%, 100% { opacity: .1; }
+  62% { opacity: 1; }
+  70% { opacity: .35; }
+  78% { opacity: .9; }
+  90% { opacity: .15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nick-storm, .nick-cracks path { animation: none; }
+  .nick-cracks path { opacity: .55; }
+}
