@@ -633,19 +633,39 @@ SVG-ГРАДИЕНТЫ (скрытые)
 
 /* Цвета GS */
 .gs-grey    { color: var(--text-dim); }
-.gs-silver  { background: linear-gradient(180deg, var(--silver-hi), var(--silver)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+.gs-white   { color: var(--text-primary); font-weight: 600; }
 .gs-gold    { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
-.gs-crystal {
-  background: linear-gradient(135deg, #e0b0ff 0%, #a06ce0 50%, #7a4ab0 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 700;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--crystal) 50%, transparent));
-  animation: crystal-glow 3s ease-in-out infinite;
+.gs-violet  { color: var(--crystal); font-weight: 700; }
+.gs-storm {
+  position: relative; display: inline-block; font-weight: 700;
+  background: linear-gradient(100deg, #7a4ab0 0%, #c9a4ff 25%, #f1e2ff 40%, #a06ce0 55%, #7a4ab0 75%, #d4b4ff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: gs-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crystal) 55%, transparent));
 }
-@keyframes crystal-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--crystal) 50%, transparent)); }
-  50%      { filter: drop-shadow(0 0 12px rgba(224, 176, 255, 0.8)); }
+:root[data-theme="light"] .gs-storm {
+  background-image: linear-gradient(100deg, #4a2f8a 0%, #8a5cd0 25%, #b48cf0 40%, #6a4fb0 55%, #4a2f8a 75%, #9a70e0 100%);
+}
+@keyframes gs-shimmer { to { background-position: -250% 0; } }
+.gs-cracks { position: absolute; inset: -2px -1px; width: calc(100% + 2px); height: calc(100% + 4px); pointer-events: none; overflow: visible; }
+.gs-cracks path {
+  fill: none; stroke: #fff; stroke-width: 1.3px; vector-effect: non-scaling-stroke;
+  stroke-linejoin: bevel; stroke-linecap: round;
+  filter: drop-shadow(0 0 2px #d6b8ff);
+  opacity: .1; animation: crack-pulse 2.4s ease-in-out infinite;
+}
+:root[data-theme="light"] .gs-cracks path { stroke: #5a36a8; filter: drop-shadow(0 0 2px #b48cf0); }
+@keyframes crack-pulse {
+  0%, 55%, 100% { opacity: .1; }
+  62% { opacity: 1; }
+  70% { opacity: .35; }
+  78% { opacity: .9; }
+  90% { opacity: .15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gs-storm, .gs-cracks path { animation: none; }
+  .gs-cracks path { opacity: .55; }
 }
 
 /* Цвета BS */

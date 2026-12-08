@@ -1,6 +1,7 @@
 // ============================================================
 // ОСНОВНАЯ ЛОГИКА UI
 // ============================================================
+import { gsClass, decorateGs } from './gs.js';
 import {
   login,
   getCharacters,
@@ -488,6 +489,7 @@ card.draggable = !state.editMode;   // при редактировании ка�
   } else {
     gsWrap.className = getGsClass(ch.item_level);
     gsWrap.textContent = hasGs ? ch.item_level : '';
+    if (hasGs) decorateGs(gsWrap, ch.item_level, ch.name);
   }
 
   // BS (только для чтения)
@@ -520,13 +522,7 @@ card.draggable = !state.editMode;   // при редактировании ка�
 // ------------------------------------------------------------
 // ОПРЕДЕЛЕНИЕ КЛАССА GS ПО ЗНАЧЕНИЮ
 // ------------------------------------------------------------
-function getGsClass(gs) {
-  const n = parseFloat(gs) || 0;
-  if (n < 1700) return 'gs-grey';
-  if (n < 1730) return 'gs-silver';
-  if (n < 1750) return 'gs-gold';
-  return 'gs-crystal';
-}
+function getGsClass(gs) { return gsClass(gs); }
 
 // ------------------------------------------------------------
 // VIEWBOX ДЛЯ ИКОНОК
@@ -1935,7 +1931,7 @@ $('raid-clear-btn')?.addEventListener('click', async () => {
 // СТАРТ
 // ------------------------------------------------------------
 initProfile({
-  state, $, showToast, getIconViewBox, getGsClass, saveMember, boardRaids, makeRaidIcon,
+  state, $, showToast, getIconViewBox, getGsClass, decorateGs, saveMember, boardRaids, makeRaidIcon,
   logout: doLogout,
   onMemberUpdated: () => { $('header-nickname').textContent = state.member.nickname; },
   onTeamsChanged,

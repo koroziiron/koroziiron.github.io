@@ -306,6 +306,7 @@ function charRow(ch) {
   row.appendChild(svg);
   row.appendChild(el('span', 'tm-char-name', ch.name));
   const gs = el('span', 'tm-char-gs ' + ctx.getGsClass(ch.item_level), ch.item_level ? String(ch.item_level) : '');
+  ctx.decorateGs(gs, ch.item_level, ch.name);
   const bs = el('span', 'tm-char-bs ' + (ch.classes?.role === 'SUPPORT' ? 'bs-support' : 'bs-dps'), ch.combat_power ? String(ch.combat_power) : '');
   row.append(gs, bs);
   return row;
@@ -512,7 +513,7 @@ function viewCharCard(ch, signedBy, done) {
   const stats = el('div', 'char-stats');
   const hasGs = ch.item_level !== null && ch.item_level !== undefined;
   const hasBs = ch.combat_power !== null && ch.combat_power !== undefined;
-  stats.appendChild(el('span', ctx.getGsClass(ch.item_level), hasGs ? String(ch.item_level) : ''));
+  { const g = el('span', ctx.getGsClass(ch.item_level), hasGs ? String(ch.item_level) : ''); if (hasGs) ctx.decorateGs(g, ch.item_level, ch.name); stats.appendChild(g); }
   stats.appendChild(el('span', ch.classes?.role === 'SUPPORT' ? 'bs-support' : 'bs-dps', hasBs ? String(ch.combat_power) : ''));
   info.appendChild(stats);
 
