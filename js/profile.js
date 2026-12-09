@@ -304,7 +304,7 @@ function charRow(ch) {
   use.setAttribute('href', '#' + iconId);
   svg.appendChild(use);
   row.appendChild(svg);
-  row.appendChild(el('span', 'tm-char-name', ch.name));
+  row.appendChild(ctx.glowNick(el('span', 'tm-char-name', ch.name), ch.item_level));
   const gs = el('span', 'tm-char-gs ' + ctx.getGsClass(ch.item_level), ch.item_level ? String(ch.item_level) : '');
   ctx.decorateGs(gs, ch.item_level, ch.name);
   const bs = el('span', 'tm-char-bs ' + (ch.classes?.role === 'SUPPORT' ? 'bs-support' : 'bs-dps'), ch.combat_power ? String(ch.combat_power) : '');
@@ -509,7 +509,7 @@ function viewCharCard(ch, signedBy, done) {
   iconWrap.appendChild(svg);
 
   const info = el('div', 'char-info');
-  info.appendChild(el('div', 'char-name', ch.name));
+  info.appendChild(ctx.glowNick(el('div', 'char-name', ch.name), ch.item_level));
   const stats = el('div', 'char-stats');
   const hasGs = ch.item_level !== null && ch.item_level !== undefined;
   const hasBs = ch.combat_power !== null && ch.combat_power !== undefined;

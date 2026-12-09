@@ -1,7 +1,7 @@
 // ============================================================
 // ОСНОВНАЯ ЛОГИКА UI
 // ============================================================
-import { gsClass, decorateGs } from './gs.js';
+import { gsClass, decorateGs, glowNick } from './gs.js';
 import {
   login,
   getCharacters,
@@ -469,6 +469,7 @@ card.draggable = !state.editMode;   // при редактировании ка�
     nameEl = document.createElement('div');
     nameEl.className = 'char-name';
     nameEl.textContent = ch.name;
+    glowNick(nameEl, ch.item_level);
   }
 
   const stats = document.createElement('div');
@@ -1224,6 +1225,7 @@ function buildRaidCard(raid) {
       name.append(crown);
     }
     name.append(document.createTextNode(s.characters?.name || '???'));
+    glowNick(name, s.characters?.item_level);
     row.appendChild(name);
 
     // клик по игроку — краткий профиль (ник, Discord, персонажи, записи и пройденные рейды)
@@ -1780,6 +1782,7 @@ async function loadRaidBoard() {
     const name = document.createElement('td');
     name.className = 'board-character';
     name.textContent = ch.name;
+    glowNick(name, ch.item_level);
     tr.appendChild(name);
 
     const coinCell = document.createElement('td');
@@ -1931,7 +1934,7 @@ $('raid-clear-btn')?.addEventListener('click', async () => {
 // СТАРТ
 // ------------------------------------------------------------
 initProfile({
-  state, $, showToast, getIconViewBox, getGsClass, decorateGs, saveMember, boardRaids, makeRaidIcon,
+  state, $, showToast, getIconViewBox, getGsClass, decorateGs, glowNick, saveMember, boardRaids, makeRaidIcon,
   logout: doLogout,
   onMemberUpdated: () => { $('header-nickname').textContent = state.member.nickname; },
   onTeamsChanged,

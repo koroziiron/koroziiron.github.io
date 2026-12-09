@@ -633,16 +633,23 @@ SVG-ГРАДИЕНТЫ (скрытые)
 
 /* Цвета GS */
 .gs-grey    { color: var(--text-dim); }
-.gs-white   { color: var(--text-primary); font-weight: 600; }
-.gs-gold    { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
-.gs-violet  { color: var(--crystal); font-weight: 700; }
+.gs-white   { color: var(--text-primary); font-weight: 600; --gc: 255, 255, 255; animation: gs-glow 3s ease-in-out infinite; }
+.gs-gold    { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; --gc: 216, 178, 90; animation: gs-glow 3s ease-in-out infinite; }
+.gs-violet  { color: var(--crystal); font-weight: 700; --gc: 180, 154, 230; animation: gs-glow 3s ease-in-out infinite; }
+:root[data-theme="light"] .gs-white  { --gc: 42, 40, 34; }
+:root[data-theme="light"] .gs-gold   { --gc: 184, 137, 31; }
+:root[data-theme="light"] .gs-violet { --gc: 106, 79, 176; }
+@keyframes gs-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(var(--gc), .35)); }
+  50%      { filter: drop-shadow(0 0 8px rgba(var(--gc), .9)); }
+}
 .gs-storm {
   position: relative; display: inline-block; font-weight: 700;
   background: linear-gradient(100deg, #7a4ab0 0%, #c9a4ff 25%, #f1e2ff 40%, #a06ce0 55%, #7a4ab0 75%, #d4b4ff 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  animation: gs-shimmer 4s linear infinite;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crystal) 55%, transparent));
+  --gc: 160, 108, 224;
+  animation: gs-shimmer 4s linear infinite, gs-glow 3s ease-in-out infinite;
 }
 :root[data-theme="light"] .gs-storm {
   background-image: linear-gradient(100deg, #4a2f8a 0%, #8a5cd0 25%, #b48cf0 40%, #6a4fb0 55%, #4a2f8a 75%, #9a70e0 100%);
@@ -1672,3 +1679,13 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 .theme-btn .i-sun{display:none}
 :root[data-theme="light"] .theme-btn .i-sun{display:block}
 :root[data-theme="light"] .theme-btn .i-moon{display:none}
+
+/* Ник персонажа 1780+: свечение по очереди разными цветами */
+.nick-glow { animation: nick-glow 6s ease-in-out infinite; }
+@keyframes nick-glow {
+  0%, 100% { text-shadow: 0 0 6px rgba(176,120,255,.9), 0 0 14px rgba(176,120,255,.5); }
+  25%      { text-shadow: 0 0 6px rgba(80,200,255,.9),  0 0 14px rgba(80,200,255,.5); }
+  50%      { text-shadow: 0 0 6px rgba(255,110,200,.9), 0 0 14px rgba(255,110,200,.5); }
+  75%      { text-shadow: 0 0 6px rgba(255,200,80,.9),  0 0 14px rgba(255,200,80,.5); }
+}
+@media (prefers-reduced-motion: reduce) { .nick-glow, .gs-white, .gs-gold, .gs-violet { animation: none; } }
