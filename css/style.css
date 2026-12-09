@@ -1680,8 +1680,8 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 :root[data-theme="light"] .theme-btn .i-sun{display:block}
 :root[data-theme="light"] .theme-btn .i-moon{display:none}
 
-/* Ник персонажа 1780+: свечение по очереди разными цветами */
-.nick-glow { animation: nick-glow 6s ease-in-out infinite; }
+/* Ник персонажа 1730+: свечение по очереди разными цветами */
+.nick-glow { animation: nick-glow 16s ease-in-out infinite; }
 @keyframes nick-glow {
   0%, 100% { text-shadow: 0 0 6px rgba(176,120,255,.9), 0 0 14px rgba(176,120,255,.5); }
   25%      { text-shadow: 0 0 6px rgba(80,200,255,.9),  0 0 14px rgba(80,200,255,.5); }

@@ -1,0 +1,32 @@
+/* Новогоднее оформление */
+:root{ --ny-red:#e04b4b; --ny-gold:#f2c14e; --ny-green:#43b06a; --ny-blue:#4fa8e8; --ny-pink:#ec6fb0; }
+html,body{ position:relative; } body{ background:transparent !important; }
+body::before{ /* ночное небо с лёгким холодным свечением */
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(80,140,220,.16), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(60,170,110,.12), transparent 60%),
+    radial-gradient(900px 500px at 50% 120%, rgba(200,80,90,.10), transparent 60%);
+}
+:root[data-theme="light"] body::before{
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(130,180,240,.25), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(120,200,160,.20), transparent 60%),
+    radial-gradient(900px 500px at 50% 120%, rgba(240,150,150,.18), transparent 60%);
+}
+#ny-snow{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.ny-fir{ position:fixed; z-index:-1; pointer-events:none; opacity:.85; }
+.ny-fir.tl{ top:-30px; left:-40px; }
+.ny-fir.tr{ top:-30px; right:-40px; transform:scaleX(-1); }
+.ny-fir.bl{ bottom:-40px; left:-60px; transform:scaleY(-1) rotate(0deg); }
+.ny-fir.br{ bottom:-40px; right:-60px; transform:scale(-1,-1); }
+/* гирлянда */
+.ny-garland{ position:absolute; pointer-events:none; z-index:6; overflow:visible; }
+.ny-garland .wire{ fill:none; stroke:#0d2a1a; stroke-width:2; stroke-linecap:round; }
+:root[data-theme="light"] .ny-garland .wire{ stroke:#2e5a3e; }
+.ny-garland .bulb{ animation:ny-tw 2.4s ease-in-out infinite; }
+.ny-garland .halo{ animation:ny-tw 2.4s ease-in-out infinite; }
+.ny-garland .g1{ animation-delay:0s } .ny-garland .g2{ animation-delay:-.6s }
+.ny-garland .g3{ animation-delay:-1.2s } .ny-garland .g4{ animation-delay:-1.8s }
+@keyframes ny-tw{ 0%,100%{ opacity:1 } 50%{ opacity:.28 } }
+@media (prefers-reduced-motion: reduce){ .ny-garland .bulb,.ny-garland .halo{ animation:none } }

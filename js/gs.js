@@ -51,8 +51,8 @@ export function decorateGs(el, gs, seed) {
   return el;
 }
 
-// Ник персонажа с ГС 1780+ получает разноцветное пульсирующее свечение
+// Ник персонажа с ГС 1730+ получает разноцветное пульсирующее свечение
 export function glowNick(el, gs) {
-  if ((parseFloat(gs) || 0) >= 1780) el.classList.add('nick-glow');
+  if ((parseFloat(gs) || 0) >= 1730) el.classList.add('nick-glow');
   return el;
 }
